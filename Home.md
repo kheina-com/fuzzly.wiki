@@ -28,7 +28,7 @@ client.post('Lw_KpQM6')
 ```
 
 #### params
-- [`PostId`](#fuzzlymodelspostpostid)
+- [`post_id`](#fuzzlymodelspostpostid)
 
 #### returns
 - [`Post`](#fuzzlymodelspostpost)
@@ -42,7 +42,7 @@ client.my_posts()
 ```
 
 #### params
-- [`sort`](#fuzzlymodelspostpostsort) (optional, default: `PostSort.new`) (type: [PostSort](#fuzzlymodelspostpostsort))
+- [`sort`](#fuzzlymodelspostpostsort) (optional, default: `PostSort.new`)
 - `count` (optional, default: `64`)
 - `page` (optional, default: `1`)
 
