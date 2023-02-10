@@ -1,3 +1,7 @@
+<p align="center">
+	<img src="https://github.com/kheina-com/fuzzly/raw/main/logo.png" alt="fuzzly Logo">
+</p>
+
 # Client Setup
 Initialize your client locally
 ```python
