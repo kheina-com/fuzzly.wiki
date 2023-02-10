@@ -1,4 +1,4 @@
-# Basic Usage
+# Client Setup
 Initialize your client locally
 ```python
 # this code should run as-is
