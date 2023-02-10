@@ -1,4 +1,4 @@
-[See the client page for how to retrieve and use these models](../Client)
+[See the client page for how to retrieve and use these models](./Client)
 
 ## Post Models
 
