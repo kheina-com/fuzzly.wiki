@@ -20,5 +20,5 @@ client: FuzzlyClient = FuzzlyClient(token)
 print(asyncio.run(client.post('Lw_KpQM6')))
 ```
 
-- [client](./Client)
-- [models](./Models)
+- [Client Methods](./Client)
+- [Models](./Models)
