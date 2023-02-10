@@ -30,4 +30,4 @@ client.my_posts()
 - `page` (optional, default: `1`)
 
 #### returns
-- [`Post`](./Models#fuzzlymodelspostpost)
+- <code>List[<a href="./Models#fuzzlymodelspostpost">Post</a>]</code>
