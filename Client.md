@@ -1,4 +1,4 @@
-[See the home page for client setup](..)
+[See the home page for client setup](.)
 
 # Client Methods
 Notice that all client functions are `async`. This is because http requests are made under the hood and they are done in parallel with other requests.
