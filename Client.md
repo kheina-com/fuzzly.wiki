@@ -7,7 +7,7 @@ Notice that all client functions are `async`. This is because http requests are 
 Retrieves the post indicated by the provided `PostId`
 ```python
 client: FuzzlyClient
-client.post('Lw_KpQM6')
+await client.post('Lw_KpQM6')
 ```
 
 #### params
@@ -21,7 +21,7 @@ client.post('Lw_KpQM6')
 Retrieve's the user's own posts. Requires a bot token to be provided to the fuzzly client.
 ```python
 client: FuzzlyClient
-client.my_posts()
+await client.my_posts()
 ```
 
 #### params
@@ -31,3 +31,31 @@ client.my_posts()
 
 #### returns
 - <code>List[<a href="./Models#fuzzlymodelspostpost">Post</a>]</code>
+
+
+### `fuzzly.FuzzlyClient.tag(tag: str) -> Tag`
+Retrieve's the user's own posts. Requires a bot token to be provided to the fuzzly client.
+```python
+client: FuzzlyClient
+await client.tag('female')
+```
+
+#### params
+- `tag`
+
+#### returns
+- [`Tag`](./Models#fuzzlymodelstagtag)
+
+
+### `fuzzly.FuzzlyClient.post_tags(post_id: PostId) -> TagGroups`
+Retrieve's the user's own posts. Requires a bot token to be provided to the fuzzly client.
+```python
+client: FuzzlyClient
+await client.post_tags('Lw_KpQM6')
+```
+
+#### params
+- [`post_id`](./Models#fuzzlymodelspostpostid)
+
+#### returns
+- [`TagGroups`](./Models#fuzzlymodelstagtaggroups)
