@@ -177,3 +177,45 @@ class Badge(BaseModel) :
 	emoji: str
 	label: str
 ```
+
+
+## Tag Models
+
+### `fuzzly.models.tag.Tag`
+```python
+class Tag(BaseModel) :
+	tag: str
+	owner: Optional[UserPortable]
+	group: TagGroupPortable
+	deprecated: bool
+	inherited_tags: List[str]
+	description: Optional[str]
+	count: int
+```
+
+#### subtypes
+- [`UserPortable`](#fuzzlymodelsuseruserportable)
+- [`TagGroupPortable`](#fuzzlymodelstagtaggroupportable)
+
+
+### `fuzzly.models.tag.TagGroupPortable`
+```python
+@unique
+class TagGroupPortable(Enum) :
+	artist: str = 'artist'
+	subject: str = 'subject'
+	sponsor: str = 'sponsor'
+	species: str = 'species'
+	gender: str = 'gender'
+	misc: str = 'misc'
+```
+
+
+### `fuzzly.models.tag.TagGroups`
+```python
+class TagGroups(Dict[TagGroupPortable, List[str]]) :
+	pass
+```
+
+#### subtypes
+- [`TagGroupPortable`](#fuzzlymodelstagtaggroupportable)
