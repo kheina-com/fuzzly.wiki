@@ -4,7 +4,7 @@
 Notice that all client functions are `async`. This is because http requests are made under the hood and they are done in parallel with other requests.
 
 ### `fuzzly.FuzzlyClient.post(post_id: PostId) -> Post`
-Retrieves the post indicated by the provided `PostId`
+Retrieves the post indicated by the provided `PostId`.
 ```python
 client: FuzzlyClient
 await client.post('Lw_KpQM6')
@@ -18,7 +18,7 @@ await client.post('Lw_KpQM6')
 
 
 ### `fuzzly.FuzzlyClient.my_posts(sort: PostSort = PostSort.new, count: int = 64, page: int = 1) -> List[Post]`
-Retrieve's the user's own posts. Requires a bot token to be provided to the fuzzly client.
+Retrieves the user's own posts. Requires a bot token to be provided to the fuzzly client.
 ```python
 client: FuzzlyClient
 await client.my_posts()
@@ -34,7 +34,7 @@ await client.my_posts()
 
 
 ### `fuzzly.FuzzlyClient.tag(tag: str) -> Tag`
-Retrieve's the user's own posts. Requires a bot token to be provided to the fuzzly client.
+Retrieves the tag specified by the provided `tag`.
 ```python
 client: FuzzlyClient
 await client.tag('female')
@@ -48,7 +48,7 @@ await client.tag('female')
 
 
 ### `fuzzly.FuzzlyClient.post_tags(post_id: PostId) -> TagGroups`
-Retrieve's the user's own posts. Requires a bot token to be provided to the fuzzly client.
+Retrieves the tags belonging to a post, specified by the provided `post_id`.
 ```python
 client: FuzzlyClient
 await client.post_tags('Lw_KpQM6')
