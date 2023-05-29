@@ -1,7 +1,7 @@
 <p align="center">
 	<img src="https://github.com/kheina-com/fuzzly/raw/main/logo.png" alt="fuzzly Logo">
 	<br>
-	Current Version: <a href="../pull/4"><code>0.0.4</code></a>
+	Current Version: <a href="../pull/7"><code>0.0.5</code></a>
 </p>
 
 # Installation
