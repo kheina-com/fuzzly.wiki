@@ -273,13 +273,17 @@ class PostSet(BaseModel) :
 
 ### `fuzzly.models.set.PostNeighbors`
 ###### added in [`0.0.5`](../pull/7)
+- `first`: the first post in the set
+- `last`: the last post in the set
 - `index`: the central index post around which the neighbors exist in the set
-- `before`: before neighbors are arranged in descending index order such that the first item in the list is always index - 1 where index is this model's index
+- `before`: neighbors before the index are arranged in descending order such that the first item in the list is always `index - 1` where `index` is `PostNeighbors.index`
   - EX: `before = [index - 1, index - 2, index - 3, ...]`
-- `after`: after neighbors are arranged in ascending index order such that the first item in the list is always index + 1 where index is this model's index
+- `after`: neighbors after the index are arranged in ascending order such that the first item in the list is always `index + 1` where `index` is `PostNeighbors.index`
   - EX: `after = [index + 1, index + 2, index + 3, ...]`
 ```python
 class PostNeighbors(BaseModel) :
+	first: Post
+	last: Post
 	index: int
 	before: List[Post]
 	after: List[Post]
