@@ -219,3 +219,71 @@ class TagGroups(Dict[TagGroupPortable, List[str]]) :
 
 #### subtypes
 - [`TagGroupPortable`](#fuzzlymodelstagtaggroupportable)
+
+
+## Set Models
+
+### `fuzzly.models.set.Set`
+###### added in [`0.0.5`](../pull/7)
+```python
+class Set(BaseModel) :
+	set_id: SetId
+	owner: UserPortable
+	title: Optional[str]
+	description: Optional[str]
+	privacy: UserPrivacy
+	created: datetime
+	updated: datetime
+```
+
+#### subtypes
+- [`SetId`](#fuzzlymodelssetsetid)
+- [`UserPortable`](#fuzzlymodelsuseruserportable)
+- [`UserPrivacy`](#fuzzlymodelsuseruserprivacy)
+
+
+### `fuzzly.models.set.SetId`
+###### added in [`0.0.5`](../pull/7)
+```python
+SetId: ConstrainedStr = constr(regex=r'^[a-zA-Z0-9_-]{7}$')
+```
+
+
+### `fuzzly.models.set.PostSet`
+###### added in [`0.0.5`](../pull/7)
+```python
+class PostSet(BaseModel) :
+	set_id: SetId
+	owner: UserPortable
+	title: Optional[str]
+	description: Optional[str]
+	privacy: UserPrivacy
+	created: datetime
+	updated: datetime
+	post_id: PostId
+	neighbors: PostNeighbors
+```
+
+#### subtypes
+- [`SetId`](#fuzzlymodelssetsetid)
+- [`UserPortable`](#fuzzlymodelsuseruserportable)
+- [`UserPrivacy`](#fuzzlymodelsuseruserprivacy)
+- [`PostNeighbors`](#fuzzlymodelssetpostneighbors)
+
+
+### `fuzzly.models.set.PostNeighbors`
+###### added in [`0.0.5`](../pull/7)
+- `index`: the central index post around which the neighbors exist in the set
+- `before`: before neighbors are arranged in descending index order such that the first item in the list is always index - 1 where index is this model's index
+  - EX: `before = [index - 1, index - 2, index - 3, ...]`
+- `after`: after neighbors are arranged in ascending index order such that the first item in the list is always index + 1 where index is this model's index
+  - EX: `after = [index + 1, index + 2, index + 3, ...]`
+```python
+class PostNeighbors(BaseModel) :
+	index: int
+	before: List[Post]
+	after: List[Post]
+```
+
+#### subtypes
+- [`Post`](#fuzzlymodelspostpost)
