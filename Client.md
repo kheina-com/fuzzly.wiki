@@ -74,3 +74,32 @@ await client.set('abc-123')
 
 #### returns
 - [`Set`](./Models#fuzzlymodelssetset)
+
+
+## `fuzzly.FuzzlyClient.user_sets(handle: str) -> List[Set]`
+###### added in [`0.0.5`](../pull/7)
+Retrieves the sets owned by the user indicated by the provided `handle`.
+```python
+client: FuzzlyClient
+await client.user_sets('handle')
+```
+
+#### returns
+- <code>List[<a href="./Models#fuzzlymodelssetset">Set</a>]</code>
+
+
+## `fuzzly.FuzzlyClient.post_sets(post_id: PostId) -> List[PostSet]`
+###### added in [`0.0.5`](../pull/7)
+Retrieves all sets that contain the post indicated by the provided `PostId`.
+
+note that the returned model, [`PostSet`](./Models#fuzzlymodelssetpostset), also contains the post's neighbors within that set
+```python
+client: FuzzlyClient
+await client.post_sets('abcd1234')
+```
+
+#### params
+- [`post_id`](./Models#fuzzlymodelspostpostid)
+
+#### returns
+- <code>List[<a href="./Models#fuzzlymodelssetpostset">PostSet</a>]</code>
