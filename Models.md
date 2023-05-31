@@ -275,6 +275,8 @@ class PostSet(BaseModel) :
 
 ### `fuzzly.models.set.SetNeighbors`
 ###### added in [`0.0.5`](../pull/7)
+Notice all posts are optional in neighbors. this is in case the user does not have access to certain posts.
+
 - `first`: the first post in the set
 - `last`: the last post in the set
 - `index`: the central index post around which the neighbors exist in the set
@@ -284,11 +286,11 @@ class PostSet(BaseModel) :
   - EX: `after = [index + 1, index + 2, index + 3, ...]`
 ```python
 class SetNeighbors(BaseModel) :
-	first: Post
-	last: Post
+	first: Optional[Post]
+	last: Optional[Post]
 	index: int
-	before: List[Post]
-	after: List[Post]
+	before: List[Optional[Post]]
+	after: List[Optional[Post]]
 ```
 
 #### subtypes
