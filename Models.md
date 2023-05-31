@@ -263,27 +263,27 @@ class PostSet(BaseModel) :
 	created: datetime
 	updated: datetime
 	post_id: PostId
-	neighbors: PostNeighbors
+	neighbors: SetNeighbors
 ```
 
 #### subtypes
 - [`SetId`](#fuzzlymodelssetsetid)
 - [`UserPortable`](#fuzzlymodelsuseruserportable)
 - [`UserPrivacy`](#fuzzlymodelsuseruserprivacy)
-- [`PostNeighbors`](#fuzzlymodelssetpostneighbors)
+- [`SetNeighbors`](#fuzzlymodelssetsetneighbors)
 
 
-### `fuzzly.models.set.PostNeighbors`
+### `fuzzly.models.set.SetNeighbors`
 ###### added in [`0.0.5`](../pull/7)
 - `first`: the first post in the set
 - `last`: the last post in the set
 - `index`: the central index post around which the neighbors exist in the set
-- `before`: neighbors before the index are arranged in descending order such that the first item in the list is always `index - 1` where `index` is `PostNeighbors.index`
+- `before`: neighbors before the index are arranged in descending order such that the first item in the list is always `index - 1` where `index` is `SetNeighbors.index`
   - EX: `before = [index - 1, index - 2, index - 3, ...]`
-- `after`: neighbors after the index are arranged in ascending order such that the first item in the list is always `index + 1` where `index` is `PostNeighbors.index`
+- `after`: neighbors after the index are arranged in ascending order such that the first item in the list is always `index + 1` where `index` is `SetNeighbors.index`
   - EX: `after = [index + 1, index + 2, index + 3, ...]`
 ```python
-class PostNeighbors(BaseModel) :
+class SetNeighbors(BaseModel) :
 	first: Post
 	last: Post
 	index: int
