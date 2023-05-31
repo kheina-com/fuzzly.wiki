@@ -229,6 +229,7 @@ class TagGroups(Dict[TagGroupPortable, List[str]]) :
 class Set(BaseModel) :
 	set_id: SetId
 	owner: UserPortable
+	count: int
 	title: Optional[str]
 	description: Optional[str]
 	privacy: UserPrivacy
@@ -255,6 +256,7 @@ SetId: ConstrainedStr = constr(regex=r'^[a-zA-Z0-9_-]{7}$')
 class PostSet(BaseModel) :
 	set_id: SetId
 	owner: UserPortable
+	count: int
 	title: Optional[str]
 	description: Optional[str]
 	privacy: UserPrivacy
