@@ -22,7 +22,7 @@ python
 <tr>
 <td>
 
-Default's to `pip`'s python version
+Defaults to `pip`'s python version
 ```bash
 $ pip install fuzzly
 ```
