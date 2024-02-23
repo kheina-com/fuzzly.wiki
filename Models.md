@@ -110,6 +110,30 @@ SetId(b'abcde')
 ```
 
 
+### `fuzzly.models.set.PostSet`
+```python
+class PostSet(Set):
+	set_id: SetId
+	owner: UserPortable
+	count: int
+	title: Optional[str]
+	description: Optional[str]
+	privacy: UserPrivacy
+	created: datetime
+	updated: datetime
+	first: Optional[Post]
+	last: Optional[Post]
+	neighbors: SetNeighbors
+```
+
+#### subtypes
+- [`SetId`](#fuzzlymodelssetid)
+- [`UserPortable`](#fuzzlymodelsuserportable)
+- [`UserPrivacy`](#fuzzlymodelsuserprivacy)
+- [`Post`](#fuzzlymodelspostpost)
+- [`SetNeighbors`](#fuzzlymodelssetsetneighbors)
+
+
 ### `fuzzly.models.UserPortable`
 ```python
 class UserPortable(BaseModel):
@@ -191,6 +215,18 @@ class UserPrivacy(Enum):
 	public: str = 'public'
 	private: str = 'private'
 ```
+
+
+### `fuzzly.models.set.SetNeighbors`
+```python
+class SetNeighbors(BaseModel):
+	index: int
+	before: List[Optional[Post]]
+	after: List[Optional[Post]]
+```
+
+#### subtypes
+- [`Post`](#fuzzlymodelspostpost)
 
 
 ### `fuzzly.models.Verified`
