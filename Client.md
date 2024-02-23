@@ -3,103 +3,125 @@
 # Client Methods
 Notice that all client functions are `async`. This is because http requests are made under the hood and they are done in parallel with other requests.
 
-## `fuzzly.FuzzlyClient.post(post_id: PostId) -> Post`
-Retrieves the post indicated by the provided `PostId`.
+
+## (FuzzlyClient).post(post_id) -> Post
+
+Retrieves the post indicated by the provided `post_id`.
 ```python
 client: FuzzlyClient
 await client.post('Lw_KpQM6')
 ```
 
+
 #### params
-- [`post_id`](./Models#fuzzlymodelspostpostid)
+
+- <code>post_id: <a href="./Models#fuzzlymodelspostid">PostId</a></code>
 
 #### returns
-- [`Post`](./Models#fuzzlymodelspostpost)
+- <code><a href="./Models#fuzzlymodelspostpost">Post</a></code>
 
 
-## `fuzzly.FuzzlyClient.my_posts(sort: PostSort = PostSort.new, count: int = 64, page: int = 1) -> List[Post]`
-Retrieves the user's own posts. Requires a bot token to be provided to the fuzzly client.
+## (FuzzlyClient).my_posts(sort, count, page) -> List[Post]
+
+Retrieves the user's own posts. Requires a bot token to be provided to the client.
 ```python
 client: FuzzlyClient
 await client.my_posts()
 ```
 
+
 #### params
-- [`sort`](./Models#fuzzlymodelspostpostsort) (optional, default: `PostSort.new`)
-- `count` (optional, default: `64`)
-- `page` (optional, default: `1`)
+
+- <code>sort: <a href="./Models#fuzzlymodelspostsort">PostSort</a></code> (optional, default: `PostSort.new`)
+- `count: int` (optional, default: `64`)
+- `page: int` (optional, default: `1`)
 
 #### returns
 - <code>List[<a href="./Models#fuzzlymodelspostpost">Post</a>]</code>
 
 
-## `fuzzly.FuzzlyClient.tag(tag: str) -> Tag`
+## (FuzzlyClient).tag(tag) -> Tag
+
 Retrieves the tag specified by the provided `tag`.
 ```python
 client: FuzzlyClient
 await client.tag('female')
 ```
 
+
 #### params
-- `tag`
+
+- `tag: str`
 
 #### returns
-- [`Tag`](./Models#fuzzlymodelstagtag)
+- <code><a href="./Models#fuzzlymodelstagtag">Tag</a></code>
 
 
-## `fuzzly.FuzzlyClient.post_tags(post_id: PostId) -> TagGroups`
+## (FuzzlyClient).post_tags(post_id) -> TagGroups
+
 Retrieves the tags belonging to a post, specified by the provided `post_id`.
 ```python
 client: FuzzlyClient
 await client.post_tags('Lw_KpQM6')
 ```
 
+
 #### params
-- [`post_id`](./Models#fuzzlymodelspostpostid)
+
+- <code>post_id: <a href="./Models#fuzzlymodelspostid">PostId</a></code>
 
 #### returns
-- [`TagGroups`](./Models#fuzzlymodelstagtaggroups)
+- <code><a href="./Models#fuzzlymodelstagtaggroups">TagGroups</a></code>
 
 
-## `fuzzly.FuzzlyClient.set(set_id: SetId) -> Set`
-###### added in [`0.0.5`](../pull/7)
-Retrieves the set indicated by the provided `SetId`.
+## (FuzzlyClient).set(set_id) -> Set
+
+Retrieves the set indicated by the provided `set_id`.
 ```python
 client: FuzzlyClient
 await client.set('abc-123')
 ```
 
+
 #### params
-- [`set_id`](./Models#fuzzlymodelssetsetid)
+
+- <code>set_id: <a href="./Models#fuzzlymodelssetid">SetId</a></code>
 
 #### returns
-- [`Set`](./Models#fuzzlymodelssetset)
+- <code><a href="./Models#fuzzlymodelssetset">Set</a></code>
 
 
-## `fuzzly.FuzzlyClient.user_sets(handle: str) -> List[Set]`
-###### added in [`0.0.5`](../pull/7)
+## (FuzzlyClient).user_sets(handle) -> List[Set]
+
 Retrieves the sets owned by the user indicated by the provided `handle`.
 ```python
 client: FuzzlyClient
 await client.user_sets('handle')
 ```
 
+
+#### params
+
+- `handle: str`
+
 #### returns
 - <code>List[<a href="./Models#fuzzlymodelssetset">Set</a>]</code>
 
 
-## `fuzzly.FuzzlyClient.post_sets(post_id: PostId) -> List[PostSet]`
-###### added in [`0.0.5`](../pull/7)
-Retrieves all sets that contain the post indicated by the provided `PostId`.
+## (FuzzlyClient).post_sets(post_id) -> List[PostSet]
 
-note that the returned model, [`PostSet`](./Models#fuzzlymodelssetpostset), also contains the post's neighbors within that set
+Retrieves all sets that contain the post indicated by the provided `post_id`.
+
+NOTE: the return model also contains the post's neighbors within the set
 ```python
 client: FuzzlyClient
 await client.post_sets('abcd1234')
 ```
 
+
 #### params
-- [`post_id`](./Models#fuzzlymodelspostpostid)
+
+- <code>post_id: <a href="./Models#fuzzlymodelspostid">PostId</a></code>
 
 #### returns
 - <code>List[<a href="./Models#fuzzlymodelssetpostset">PostSet</a>]</code>
